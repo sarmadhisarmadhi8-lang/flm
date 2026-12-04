@@ -2,7 +2,7 @@
 <html lang="ku" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>سینەما من • فلم و زنجیرە 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
       --gold-deep: #8f6b0c;
       --ink: #1a1112;
       --ink-soft: #635355;
-      --glass-white: rgba(255, 255, 255, 0.9);
+      --glass-white: rgba(255, 255, 255, 0.92);
     }
 
     * {
@@ -35,13 +35,20 @@
       overflow-x: hidden;
       background-color: var(--bg-page);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.16) 0%, transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(158, 11, 28, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(158, 11, 28, 0.11) 0%, transparent 42%),
         linear-gradient(180deg, #ffffff 0%, #fcf8ef 50%, #f8eef0 100%);
       color: var(--ink);
-      font-size: 18px;
-      line-height: 1.55;
-      perspective: 1200px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    body.lock-viewport {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
     }
 
     body::before {
@@ -51,15 +58,20 @@
       pointer-events: none;
       z-index: 0;
       background-image:
-        linear-gradient(to right, rgba(212, 175, 55, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 175, 55, 0.07) 1px, transparent 1px);
-      background-size: 48px 48px;
+        linear-gradient(to right, rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+      background-size: 46px 46px;
     }
 
-    /* ================= 1. BIG 3D SPLASH SCREEN ================= */
+    /* ================= 1. LOCKED 3D SPLASH SCREEN ================= */
     #splash-screen {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100dvh;
       z-index: 99999;
       background: radial-gradient(circle at center, #ffffff 0%, #fbf4e4 55%, #f3e1e4 100%);
       display: flex;
@@ -67,8 +79,10 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 28px;
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
+      padding: 20px;
+      overflow: hidden;
+      touch-action: none;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
     }
 
     #splash-screen.hide-splash {
@@ -79,28 +93,28 @@
 
     .splash-orbit-wrap {
       position: relative;
-      width: 164px;
-      height: 164px;
+      width: 132px;
+      height: 132px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 26px;
-      transform-style: preserve-3d;
+      margin-bottom: 20px;
+      perspective: 900px;
     }
 
     .splash-ring-outer {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 3.5px dashed var(--gold);
+      border: 3px dashed var(--gold);
       animation: spinRing 8s linear infinite;
     }
 
     .splash-ring-inner {
       position: absolute;
-      inset: 12px;
+      inset: 10px;
       border-radius: 50%;
-      border: 2.5px solid rgba(158, 11, 28, 0.25);
+      border: 2px solid rgba(158, 11, 28, 0.25);
       border-top-color: var(--crimson);
       animation: spinRingReverse 3s linear infinite;
     }
@@ -109,15 +123,15 @@
     @keyframes spinRingReverse { 100% { transform: rotate(-360deg); } }
 
     .splash-cube-3d {
-      width: 102px;
-      height: 102px;
-      border-radius: 28px;
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
       background: linear-gradient(145deg, var(--crimson) 0%, var(--crimson-deep) 100%);
-      border: 3px solid var(--gold);
+      border: 2.5px solid var(--gold);
       box-shadow:
-        0 12px 0 #3d0209,
-        0 24px 40px rgba(158, 11, 28, 0.36),
-        inset 0 2px 8px rgba(247, 225, 147, 0.45);
+        0 10px 0 #3d0209,
+        0 20px 32px rgba(158, 11, 28, 0.35),
+        inset 0 2px 6px rgba(247, 225, 147, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -126,11 +140,11 @@
 
     @keyframes hover3D {
       0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
-      50% { transform: translateY(-8px) rotateX(8deg) rotateY(-8deg); }
+      50% { transform: translateY(-6px) rotateX(8deg) rotateY(-8deg); }
     }
 
     .splash-title {
-      font-size: 2.4rem;
+      font-size: 2rem;
       font-weight: 700;
       background: linear-gradient(135deg, var(--crimson-deep), var(--crimson), var(--gold-deep));
       -webkit-background-clip: text;
@@ -139,16 +153,16 @@
     }
 
     .splash-sub {
-      font-size: 1.12rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--gold-deep);
-      margin-top: 6px;
-      margin-bottom: 24px;
+      margin-top: 4px;
+      margin-bottom: 20px;
     }
 
     .splash-loader-track {
-      width: 250px;
-      height: 10px;
+      width: 210px;
+      height: 8px;
       background: rgba(212, 175, 55, 0.22);
       border-radius: 999px;
       border: 1.5px solid var(--gold);
@@ -167,17 +181,24 @@
       100% { width: 100%; }
     }
 
-    /* ================= 2. BIG 3D WELCOME STAGE ================= */
+    /* ================= 2. LOCKED 3D WELCOME STAGE ================= */
     #welcome-screen {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100dvh;
       z-index: 90000;
       background: radial-gradient(circle at 50% 20%, #ffffff 0%, #fcf5e6 55%, #f4e3e6 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 22px;
-      overflow-y: auto;
+      padding: 16px;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      overflow: hidden;
+      touch-action: none;
     }
 
     #welcome-screen.hidden-welcome {
@@ -186,51 +207,56 @@
 
     .welcome-stage-3d {
       width: 100%;
-      max-width: 540px;
+      max-width: 440px;
+      max-height: calc(100dvh - 36px);
       background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
-      border: 3px solid var(--gold);
-      border-radius: 36px;
-      padding: 40px 28px;
+      border: 2.5px solid var(--gold);
+      border-radius: 30px;
+      padding: 26px 20px;
       text-align: center;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       box-shadow:
-        0 16px 0 #e2cc8e,
-        0 32px 68px rgba(158, 11, 28, 0.22),
+        0 12px 0 #e2cc8e,
+        0 24px 50px rgba(158, 11, 28, 0.20),
         inset 0 2px 0 #ffffff;
-      transform-style: preserve-3d;
     }
 
     .welcome-badge-top {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       background: linear-gradient(135deg, #fff8e1, #faecc0);
-      border: 1.8px solid var(--gold);
+      border: 1.5px solid var(--gold);
       color: var(--gold-deep);
-      padding: 7px 18px;
+      padding: 5px 15px;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 0 #d9be6c;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 0 #d9be6c;
     }
 
     .cinema-emblem-3d {
-      width: 154px;
-      height: 154px;
-      margin: 0 auto 24px;
-      border-radius: 34px;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      border-radius: 26px;
       background: linear-gradient(145deg, var(--crimson) 0%, #47020a 100%);
-      border: 3.5px solid var(--gold);
+      border: 3px solid var(--gold);
       box-shadow:
-        0 12px 0 var(--gold-deep),
-        0 24px 40px rgba(158, 11, 28, 0.34),
-        inset 0 3px 12px rgba(247, 225, 147, 0.38);
+        0 9px 0 var(--gold-deep),
+        0 18px 32px rgba(158, 11, 28, 0.32),
+        inset 0 3px 10px rgba(247, 225, 147, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .cinema-emblem-3d::after {
@@ -251,40 +277,42 @@
     }
 
     .welcome-title {
-      font-size: 2.2rem;
+      font-size: 1.7rem;
       font-weight: 700;
       color: var(--crimson-deep);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       line-height: 1.25;
     }
 
     .welcome-subtitle {
-      font-size: 1.12rem;
+      font-size: 0.96rem;
       color: var(--ink-soft);
-      margin-bottom: 30px;
-      line-height: 1.65;
+      margin-bottom: 22px;
+      line-height: 1.55;
+      max-width: 340px;
     }
 
     /* ================= TACTILE 3D BUTTONS ================= */
     .btn-3d-royal {
       background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
       color: #ffffff;
-      border: 2.2px solid var(--gold);
-      border-radius: 18px;
-      padding: 15px 34px;
-      font-size: 1.18rem;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 13px 30px;
+      font-size: 1.08rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow:
-        0 7px 0 #3d0209,
-        0 14px 26px rgba(158, 11, 28, 0.28),
+        0 6px 0 #3d0209,
+        0 12px 24px rgba(158, 11, 28, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 0.28);
       transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn-3d-royal:hover {
@@ -293,16 +321,16 @@
 
     .btn-3d-royal:active {
       transform: translateY(5px);
-      box-shadow: 0 2px 0 #3d0209;
+      box-shadow: 0 1px 0 #3d0209;
     }
 
     .btn-3d-gold {
       background: linear-gradient(135deg, #faeaab 0%, var(--gold) 100%);
       color: #361703;
       border: 1.8px solid #ab8214;
-      border-radius: 15px;
-      padding: 11px 18px;
-      font-size: 0.98rem;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow:
@@ -328,60 +356,61 @@
       z-index: 100;
       background: var(--glass-white);
       backdrop-filter: blur(14px);
-      border-bottom: 2.2px solid rgba(212, 175, 55, 0.55);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 2px solid rgba(212, 175, 55, 0.55);
       box-shadow: 0 8px 25px rgba(158, 11, 28, 0.08);
-      padding: 14px 20px;
+      padding: 12px 16px;
     }
 
     .header-inner {
-      max-width: 1320px;
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand-3d-trigger {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 11px;
       cursor: pointer;
       user-select: none;
       min-width: 0;
     }
 
     .brand-emblem {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       background: linear-gradient(145deg, var(--crimson), var(--crimson-deep));
-      border: 2.2px solid var(--gold);
-      box-shadow: 0 5px 0 #3d0209, 0 8px 16px rgba(158, 11, 28, 0.24);
+      border: 2px solid var(--gold);
+      box-shadow: 0 4px 0 #3d0209, 0 8px 16px rgba(158, 11, 28, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
+      font-size: 1.3rem;
       flex-shrink: 0;
     }
 
     .brand-name {
-      font-size: 1.45rem;
+      font-size: 1.3rem;
       font-weight: 700;
       color: var(--crimson-deep);
       line-height: 1.15;
     }
 
     .brand-tag {
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--gold-deep);
     }
 
     .menu-btn-3d {
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       background: linear-gradient(180deg, #ffffff, #fcf6e6);
       border: 2px solid var(--gold);
       box-shadow: 0 4px 0 #cfa944, 0 6px 14px rgba(212, 175, 55, 0.2);
@@ -389,14 +418,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4.5px;
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .menu-btn-3d span {
-      width: 22px;
-      height: 3px;
+      width: 20px;
+      height: 2.6px;
       background: var(--crimson);
       border-radius: 4px;
     }
@@ -418,19 +447,19 @@
     #side-drawer {
       position: fixed;
       top: 0;
-      right: -320px;
-      width: 295px;
-      max-width: 85vw;
-      height: 100vh;
+      right: -300px;
+      width: 275px;
+      max-width: 84vw;
+      height: 100dvh;
       background: linear-gradient(180deg, #ffffff 0%, #fcf8ef 100%);
       border-left: 2.5px solid var(--gold);
       z-index: 950;
-      padding: 22px 18px;
+      padding: 20px 16px;
       transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: -12px 0 36px rgba(0, 0, 0, 0.18);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     #side-drawer.open {
@@ -441,14 +470,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
     }
 
     .drawer-x {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       border: 1.5px solid var(--gold);
       background: #fff8e7;
       color: var(--crimson);
@@ -458,18 +487,18 @@
 
     .drawer-link {
       width: 100%;
-      padding: 15px 18px;
-      border-radius: 16px;
+      padding: 14px 16px;
+      border-radius: 15px;
       border: 1.8px solid rgba(212, 175, 55, 0.6);
       background: #ffffff;
       color: var(--ink);
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 700;
       text-align: right;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       box-shadow: 0 4px 0 #e6d192;
     }
 
@@ -485,18 +514,18 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 1320px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 22px 20px 80px;
+      padding: 18px 16px 70px;
     }
 
     .sponsor-card-3d {
       display: none;
-      margin-bottom: 24px;
-      border-radius: 22px;
+      margin-bottom: 20px;
+      border-radius: 20px;
       overflow: hidden;
       border: 2.5px solid var(--gold);
-      box-shadow: 0 9px 0 #e2cc8e, 0 18px 36px rgba(158, 11, 28, 0.14);
+      box-shadow: 0 8px 0 #e2cc8e, 0 16px 32px rgba(158, 11, 28, 0.14);
       background: #fff;
       position: relative;
     }
@@ -507,58 +536,59 @@
 
     .sponsor-card-3d img {
       width: 100%;
-      max-height: 220px;
+      max-height: 200px;
       object-fit: cover;
       display: block;
     }
 
     .sponsor-pill {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 10px;
+      left: 10px;
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
       color: #fff;
       border: 1px solid var(--gold);
-      padding: 4px 12px;
+      padding: 3px 11px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
     }
 
     .hero-spotlight-3d {
       display: none;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       background: linear-gradient(135deg, #ffffff 0%, #fdf8ec 60%, #faeff0 100%);
       border: 2.5px solid var(--gold);
-      border-radius: 28px;
-      padding: 24px;
+      border-radius: 26px;
+      padding: 20px;
       box-shadow:
-        0 11px 0 #e2cc8e,
-        0 22px 44px rgba(158, 11, 28, 0.15);
-      grid-template-columns: 185px 1fr;
-      gap: 24px;
+        0 10px 0 #e2cc8e,
+        0 20px 40px rgba(158, 11, 28, 0.14);
+      grid-template-columns: 155px 1fr;
+      gap: 20px;
       align-items: center;
+      perspective: 1000px;
     }
 
     .hero-spotlight-3d.visible {
       display: grid;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 560px) {
       .hero-spotlight-3d {
-        grid-template-columns: 125px 1fr;
-        gap: 16px;
-        padding: 18px;
+        grid-template-columns: 115px 1fr;
+        gap: 14px;
+        padding: 15px;
       }
     }
 
     .hero-poster-3d {
       width: 100%;
       aspect-ratio: 2 / 3;
-      border-radius: 20px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 2.5px solid var(--gold);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.24);
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
       transform: rotateY(-5deg);
     }
 
@@ -572,29 +602,29 @@
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: rgba(158, 11, 28, 0.1);
       color: var(--crimson);
       border: 1px solid rgba(158, 11, 28, 0.25);
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .hero-title {
-      font-size: 1.7rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--crimson-deep);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       line-height: 1.25;
     }
 
     .hero-desc {
-      font-size: 1rem;
+      font-size: 0.92rem;
       color: var(--ink-soft);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       line-clamp: 2;
@@ -604,23 +634,23 @@
 
     .toolbar-3d {
       background: #ffffff;
-      border: 2.2px solid rgba(212, 175, 55, 0.65);
-      border-radius: 24px;
-      padding: 18px;
-      margin-bottom: 26px;
-      box-shadow: 0 8px 0 #ead79c, 0 16px 32px rgba(158, 11, 28, 0.08);
+      border: 2px solid rgba(212, 175, 55, 0.65);
+      border-radius: 22px;
+      padding: 15px;
+      margin-bottom: 22px;
+      box-shadow: 0 7px 0 #ead79c, 0 14px 28px rgba(158, 11, 28, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .search-box-3d {
       width: 100%;
-      padding: 13px 18px;
-      border-radius: 16px;
-      border: 2px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.8px solid var(--gold);
       background: var(--bg-cream);
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       color: var(--ink);
       outline: none;
     }
@@ -630,74 +660,54 @@
       background: #ffffff;
     }
 
-    .filter-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
     .filter-pills {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .pill-3d {
-      padding: 10px 20px;
-      border-radius: 14px;
-      border: 2px solid var(--gold);
+      padding: 9px 18px;
+      border-radius: 13px;
+      border: 1.8px solid var(--gold);
       background: #ffffff;
       color: var(--crimson-deep);
-      font-size: 0.98rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 0 #dfc575;
+      box-shadow: 0 3px 0 #dfc575;
     }
 
     .pill-3d.active {
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
       color: #ffffff;
-      box-shadow: 0 4px 0 #3d0209;
+      box-shadow: 0 3px 0 #3d0209;
     }
 
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #146c43;
-      background: #eaf7f0;
-      border: 1px solid #a6d5be;
-      padding: 5px 14px;
-      border-radius: 999px;
-    }
-
-    /* ================= BIG 3D MEDIA CARDS ================= */
+    /* ================= 3D MEDIA CARDS ================= */
     .cinema-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 20px;
       width: 100%;
+      perspective: 1200px;
     }
 
     @media (max-width: 560px) {
       .cinema-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
+        gap: 14px;
       }
     }
 
     .movie-card-3d {
       background: #ffffff;
-      border: 2.2px solid var(--gold);
-      border-radius: 22px;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
       overflow: hidden;
       box-shadow:
-        0 9px 0 #e3cd8f,
-        0 16px 30px rgba(158, 11, 28, 0.15);
+        0 8px 0 #e3cd8f,
+        0 14px 26px rgba(158, 11, 28, 0.14);
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -709,8 +719,8 @@
 
     .movie-card-3d:hover {
       box-shadow:
-        0 13px 0 var(--gold),
-        0 24px 40px rgba(158, 11, 28, 0.25);
+        0 12px 0 var(--gold),
+        0 22px 38px rgba(158, 11, 28, 0.24);
     }
 
     .card-glare {
@@ -754,7 +764,7 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
       opacity: 0;
       transition: opacity 0.25s ease;
     }
@@ -764,8 +774,8 @@
     }
 
     .play-circle-3d {
-      width: 50px;
-      height: 50px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: var(--crimson-deep);
@@ -773,40 +783,40 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       box-shadow: 0 6px 16px rgba(0,0,0,0.4);
     }
 
     .badge-type-3d {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 9px;
+      right: 9px;
       z-index: 2;
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
       color: #ffffff;
       border: 1.5px solid var(--gold);
-      padding: 4px 11px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
     }
 
     .badge-rate-3d {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 9px;
+      left: 9px;
       z-index: 2;
       background: rgba(255, 255, 255, 0.96);
       color: #7c5800;
       border: 1.5px solid var(--gold);
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
     }
 
     .card-info {
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -814,7 +824,7 @@
     }
 
     .card-name {
-      font-size: 1.1rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--crimson-deep);
       white-space: nowrap;
@@ -823,7 +833,7 @@
     }
 
     .card-sub {
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--ink-soft);
       white-space: nowrap;
@@ -834,12 +844,11 @@
     .empty-stage {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 54px 24px;
+      padding: 46px 20px;
       background: #ffffff;
-      border: 2.2px dashed var(--gold);
-      border-radius: 26px;
+      border: 2px dashed var(--gold);
+      border-radius: 24px;
       color: var(--ink-soft);
-      font-size: 1.08rem;
       font-weight: 600;
     }
 
@@ -863,13 +872,13 @@
 
     .modal-window-3d {
       width: 100%;
-      max-width: 780px;
-      max-height: 92vh;
+      max-width: 760px;
+      max-height: 90dvh;
       overflow-y: auto;
       background: linear-gradient(180deg, #ffffff 0%, #fcf8ef 100%);
       border: 2.5px solid var(--gold);
-      border-radius: 28px;
-      padding: 22px 18px;
+      border-radius: 26px;
+      padding: 20px 16px;
       box-shadow: 0 12px 0 #d5bc75, 0 26px 60px rgba(0, 0, 0, 0.42);
     }
 
@@ -878,19 +887,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       margin-bottom: 16px;
       border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
     }
 
     .modal-x-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
       background: #fff3f4;
       border: 1.8px solid var(--crimson);
       color: var(--crimson);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
@@ -916,19 +925,19 @@
 
     .ep-selector-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 9px;
       margin-top: 10px;
     }
 
     .ep-chip-3d {
-      padding: 10px 12px;
+      padding: 9px 10px;
       border-radius: 13px;
       border: 1.8px solid var(--gold);
       background: #ffffff;
       color: var(--crimson-deep);
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       cursor: pointer;
       box-shadow: 0 3px 0 #dfc575;
     }
@@ -944,13 +953,13 @@
       background: #ffffff;
       border: 1.8px solid var(--gold);
       border-radius: 18px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 16px;
       box-shadow: 0 5px 0 #ead79c;
     }
 
     .admin-box-title {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--crimson-deep);
       margin-bottom: 12px;
@@ -962,7 +971,7 @@
 
     .field-lbl {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 5px;
@@ -970,11 +979,11 @@
 
     .field-ctrl {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 13px;
+      padding: 10px 13px;
+      border-radius: 12px;
       border: 1.6px solid #dfc476;
       background: #fffdf9;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       color: var(--ink);
       outline: none;
     }
@@ -992,12 +1001,12 @@
     }
 
     .switch-opt {
-      padding: 11px;
+      padding: 10px;
       border-radius: 13px;
       border: 1.8px solid var(--gold);
       background: #ffffff;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       cursor: pointer;
     }
 
@@ -1010,8 +1019,8 @@
       background: #fffdf7;
       border: 1.5px solid #e2c878;
       border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
+      padding: 11px;
+      margin-bottom: 9px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1025,7 +1034,7 @@
       background: #fffdf9;
       border: 1.5px solid rgba(212, 175, 55, 0.55);
       border-radius: 14px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       margin-bottom: 9px;
       flex-wrap: wrap;
     }
@@ -1035,10 +1044,10 @@
       background: #fff3cd;
       border: 1.8px solid var(--gold);
       color: #664d03;
-      padding: 10px 13px;
+      padding: 9px 12px;
       border-radius: 12px;
       margin-bottom: 12px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 700;
       align-items: center;
       justify-content: space-between;
@@ -1051,16 +1060,16 @@
 
     .toast-3d {
       position: fixed;
-      bottom: 22px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(100px);
       background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
       color: #ffffff;
       border: 2px solid var(--gold);
-      padding: 11px 22px;
+      padding: 10px 20px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       z-index: 999999;
       box-shadow: 0 10px 25px rgba(0,0,0,0.3);
       transition: transform 0.28s ease;
@@ -1073,15 +1082,15 @@
     }
   </style>
 </head>
-<body>
+<body class="lock-viewport">
 
-  <!-- ================= 1. BIG 3D SPLASH SCREEN ================= -->
+  <!-- ================= 1. LOCKED 3D SPLASH SCREEN ================= -->
   <div id="splash-screen" onclick="finishSplash()">
     <div class="splash-orbit-wrap">
       <div class="splash-ring-outer"></div>
       <div class="splash-ring-inner"></div>
       <div class="splash-cube-3d">
-        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#f7e193" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#f7e193" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="2" width="20" height="20" rx="3"></rect>
           <line x1="7" y1="2" x2="7" y2="22"></line>
           <line x1="17" y1="2" x2="17" y2="22"></line>
@@ -1096,12 +1105,12 @@
     </div>
   </div>
 
-  <!-- ================= 2. BIG 3D WELCOME STAGE ================= -->
+  <!-- ================= 2. LOCKED 3D WELCOME STAGE ================= -->
   <div id="welcome-screen">
     <div class="welcome-stage-3d">
       <div class="welcome-badge-top">✨ پلاتفۆرما سینەمایی یا 3D</div>
       <div class="cinema-emblem-3d">
-        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#f7e193" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#f7e193" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 11v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8H4Z" fill="rgba(247,225,147,0.2)"/>
           <path d="m4 11-.88-2.87a2 2 0 0 1 1.33-2.5l11.48-3.5a2 2 0 0 1 2.5 1.32l.87 2.87L4 11.01Z"/>
           <polygon points="10 14 15 16.5 10 19 10 14" fill="#f7e193"/>
@@ -1139,7 +1148,7 @@
   <div id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
   <aside id="side-drawer">
     <div class="drawer-top">
-      <strong style="font-size:1.12rem; color:var(--crimson-deep);">لیستا سەرەکی</strong>
+      <strong style="font-size:1.08rem; color:var(--crimson-deep);">لیستا سەرەکی</strong>
       <button class="drawer-x" onclick="toggleDrawer(false)">✕</button>
     </div>
     <button class="drawer-link active" id="nav-all" onclick="filterType('all', true)">
@@ -1167,16 +1176,10 @@
 
     <div class="toolbar-3d">
       <input type="text" id="search-input" class="search-box-3d" placeholder="🔍 ل ناڤێ فلم یان زنجیرێ بگەڕێ..." oninput="renderMediaGrid()" />
-      <div class="filter-row">
-        <div class="filter-pills">
-          <button class="pill-3d active" id="tab-all" onclick="filterType('all', false)">هەمی</button>
-          <button class="pill-3d" id="tab-movie" onclick="filterType('movie', false)">🎬 فلم</button>
-          <button class="pill-3d" id="tab-series" onclick="filterType('series', false)">📺 زنجیرە</button>
-        </div>
-        <div class="status-chip" id="firebase-status-badge">
-          <span>🟢</span>
-          <span>Firebase Live</span>
-        </div>
+      <div class="filter-pills">
+        <button class="pill-3d active" id="tab-all" onclick="filterType('all', false)">هەمی</button>
+        <button class="pill-3d" id="tab-movie" onclick="filterType('movie', false)">🎬 فلم</button>
+        <button class="pill-3d" id="tab-series" onclick="filterType('series', false)">📺 زنجیرە</button>
       </div>
     </div>
 
@@ -1189,33 +1192,33 @@
   <div class="modal-backdrop" id="player-modal">
     <div class="modal-window-3d">
       <div class="modal-head">
-        <h2 id="player-title" style="font-size:1.25rem; color:var(--crimson-deep);">ناڤێ فلمی</h2>
+        <h2 id="player-title" style="font-size:1.2rem; color:var(--crimson-deep);">ناڤێ فلمی</h2>
         <button class="modal-x-btn" onclick="closePlayer()">✕</button>
       </div>
 
       <div class="player-screen-3d" id="video-container"></div>
 
       <div id="player-episodes-section" style="display:none; margin-bottom:14px;">
-        <strong style="color:var(--crimson-deep); font-size:1rem;">📺 ئەلقەیێن زنجیرێ:</strong>
+        <strong style="color:var(--crimson-deep); font-size:0.96rem;">📺 ئەلقەیێن زنجیرێ:</strong>
         <div class="ep-selector-grid" id="player-episodes-grid"></div>
       </div>
 
-      <div style="background:#ffffff; border:1.5px solid rgba(212,175,55,0.55); border-radius:15px; padding:14px;">
-        <div id="player-meta" style="font-weight:700; font-size:0.92rem; color:var(--gold-deep); margin-bottom:6px;"></div>
-        <p id="player-desc" style="color:var(--ink); font-size:0.98rem; line-height:1.65;"></p>
+      <div style="background:#ffffff; border:1.5px solid rgba(212,175,55,0.55); border-radius:15px; padding:13px;">
+        <div id="player-meta" style="font-weight:700; font-size:0.88rem; color:var(--gold-deep); margin-bottom:5px;"></div>
+        <p id="player-desc" style="color:var(--ink); font-size:0.94rem; line-height:1.6;"></p>
       </div>
     </div>
   </div>
 
   <!-- ================= ADMIN LOGIN MODAL ================= -->
   <div class="modal-backdrop" id="login-modal">
-    <div class="modal-window-3d" style="max-width:400px; text-align:center;">
+    <div class="modal-window-3d" style="max-width:380px; text-align:center;">
       <div class="modal-head">
-        <h3 style="font-size:1.12rem; color:var(--crimson-deep);">🔐 کۆنترۆلا ئەدمینی</h3>
+        <h3 style="font-size:1.08rem; color:var(--crimson-deep);">🔐 کۆنترۆلا ئەدمینی</h3>
         <button class="modal-x-btn" onclick="closeModal('login-modal')">✕</button>
       </div>
-      <p style="margin-bottom:12px; font-size:0.96rem; color:var(--ink-soft);">پەیڤا نهێنی بنڤیسە:</p>
-      <input type="password" id="admin-pass-input" class="field-ctrl" placeholder="••••" style="text-align:center; font-size:1.25rem; margin-bottom:14px;" />
+      <p style="margin-bottom:12px; font-size:0.92rem; color:var(--ink-soft);">پەیڤا نهێنی بنڤیسە:</p>
+      <input type="password" id="admin-pass-input" class="field-ctrl" placeholder="••••" style="text-align:center; font-size:1.2rem; margin-bottom:14px;" />
       <button class="btn-3d-royal" style="width:100%;" onclick="verifyAdminLogin()">چوونا ژوور</button>
     </div>
   </div>
@@ -1224,7 +1227,7 @@
   <div class="modal-backdrop" id="admin-modal">
     <div class="modal-window-3d">
       <div class="modal-head">
-        <h2 style="font-size:1.2rem; color:var(--crimson-deep);">⚙️ کۆنترۆلا ئەدمینی</h2>
+        <h2 style="font-size:1.15rem; color:var(--crimson-deep);">⚙️ کۆنترۆلا ئەدمینی</h2>
         <button class="modal-x-btn" onclick="closeModal('admin-modal')">✕</button>
       </div>
 
@@ -1233,7 +1236,7 @@
 
         <div class="edit-alert" id="edit-mode-banner">
           <span>✏️ دەستکاریکرنا: <strong id="editing-item-name"></strong></span>
-          <button class="btn-3d-gold" style="padding:6px 12px; font-size:0.85rem;" onclick="resetAdminForm()">پاشگەزبوون</button>
+          <button class="btn-3d-gold" style="padding:5px 10px; font-size:0.82rem;" onclick="resetAdminForm()">پاشگەزبوون</button>
         </div>
 
         <div class="switch-grid">
@@ -1258,7 +1261,7 @@
           </select>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px;">
           <div class="field-block">
             <label class="field-lbl">سال</label>
             <input type="text" id="item-year" class="field-ctrl" value="2026" />
@@ -1271,23 +1274,23 @@
 
         <div class="field-block">
           <label class="field-lbl">وێنەیێ پۆستەری (لینک یان ئەلبووم)</label>
-          <input type="text" id="item-poster-url" class="field-ctrl" placeholder="لینکێ وێنەی..." style="margin-bottom:8px;" />
+          <input type="text" id="item-poster-url" class="field-ctrl" placeholder="لینکێ وێنەی..." style="margin-bottom:7px;" />
           <label class="btn-3d-gold" style="width:100%; cursor:pointer;">
             <span>🖼️ هەڵبژاردنا وێنەی ژ ئەلبوومی</span>
             <input type="file" accept="image/*" style="display:none;" onchange="handlePosterUpload(this)" />
           </label>
-          <div id="poster-upload-status" style="font-size:0.86rem; color:#146c43; margin-top:4px;"></div>
+          <div id="poster-upload-status" style="font-size:0.82rem; color:#146c43; margin-top:4px;"></div>
         </div>
 
         <div id="movie-video-fields">
           <div class="field-block">
             <label class="field-lbl">ڤیدیۆیا فلمی (لینک یان Upload Video)</label>
-            <input type="text" id="item-video-url" class="field-ctrl" placeholder="لینکێ ڤیدیۆیێ..." style="margin-bottom:8px;" />
+            <input type="text" id="item-video-url" class="field-ctrl" placeholder="لینکێ ڤیدیۆیێ..." style="margin-bottom:7px;" />
             <label class="btn-3d-gold" style="width:100%; cursor:pointer;">
               <span>📹 Upload Video ژ ئەلبوومی</span>
               <input type="file" accept="video/*" style="display:none;" onchange="handleMainVideoUpload(this)" />
             </label>
-            <div id="main-video-status" style="font-size:0.86rem; color:#146c43; margin-top:4px;"></div>
+            <div id="main-video-status" style="font-size:0.82rem; color:#146c43; margin-top:4px;"></div>
           </div>
         </div>
 
@@ -1318,7 +1321,7 @@
         <div class="admin-box-title">📢 بەشێ سپۆنسەر و ریکلامان</div>
         <div class="field-block">
           <label class="field-lbl">وێنەیێ سپۆنسەری</label>
-          <input type="text" id="sponsor-img-input" class="field-ctrl" placeholder="لینکێ وێنەی..." style="margin-bottom:8px;" />
+          <input type="text" id="sponsor-img-input" class="field-ctrl" placeholder="لینکێ وێنەی..." style="margin-bottom:7px;" />
           <label class="btn-3d-gold" style="width:100%; cursor:pointer;">
             <span>🖼️ بارکرنا وێنەیێ سپۆنسەری</span>
             <input type="file" accept="image/*" style="display:none;" onchange="handleSponsorUpload(this)" />
@@ -1328,7 +1331,7 @@
           <label class="field-lbl">لینکێ کلیککرنێ</label>
           <input type="text" id="sponsor-link-input" class="field-ctrl" placeholder="https://..." />
         </div>
-        <div style="display:flex; gap:10px;">
+        <div style="display:flex; gap:9px;">
           <button type="button" class="btn-3d-royal" style="flex:1;" onclick="saveSponsorSettings()">پاراستن</button>
           <button type="button" class="btn-3d-gold" onclick="clearSponsorSettings()">ژێبرن</button>
         </div>
@@ -1353,7 +1356,7 @@
 
       <div class="admin-box-3d" style="margin-bottom:0;">
         <div class="admin-box-title">📦 پاشەکەوتکرن و ڤەگەڕاندن (Backup)</div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px;">
           <button type="button" class="btn-3d-gold" onclick="exportBackupJSON()">⬇️ Export</button>
           <label class="btn-3d-gold" style="cursor:pointer;">
             <span>⬆️ Import</span>
@@ -1407,6 +1410,8 @@
     window.enterCinema = function() {
       const ws = document.getElementById('welcome-screen');
       if (ws) ws.classList.add('hidden-welcome');
+      document.body.classList.remove('lock-viewport');
+      window.scrollTo(0, 0);
     };
 
     window.showToast = function(msg) {
@@ -1463,8 +1468,6 @@
       window.renderHeroSpotlight();
       window.renderMediaGrid();
       window.renderAdminList();
-    }, () => {
-      document.getElementById('firebase-status-badge').innerHTML = '<span>⚠️</span><span>Rules بپشکنە</span>';
     });
 
     onValue(ref(db, 'cinema_settings'), (snapshot) => {
@@ -1529,7 +1532,7 @@
           <div class="hero-badge">🔥 نویترین • ${isSeries ? 'زنجیرە' : 'فلم'} • ⭐ ${featured.rating || '8.5'}</div>
           <h2 class="hero-title">${featured.title}</h2>
           <p class="hero-desc">${featured.desc || (featured.category + ' • ' + (featured.year || '2026'))}</p>
-          <button class="btn-3d-royal" style="padding:11px 22px; font-size:0.98rem;" onclick="openPlayer('${featured.id}')">
+          <button class="btn-3d-royal" style="padding:10px 20px; font-size:0.95rem;" onclick="openPlayer('${featured.id}')">
             <span>▶ ئێستا تەماشە بکە</span>
           </button>
         </div>
@@ -1655,12 +1658,12 @@
       box.innerHTML = formEpisodes.map((ep, idx) => `
         <div class="ep-editor-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:0.9rem; color:var(--crimson-deep);">ئەلقا ${idx + 1}</strong>
-            <button type="button" style="background:none; border:none; color:var(--crimson); font-weight:700; font-size:0.86rem; cursor:pointer;" onclick="removeEpisodeRow(${idx})">🗑️ ژێبرن</button>
+            <strong style="font-size:0.88rem; color:var(--crimson-deep);">ئەلقا ${idx + 1}</strong>
+            <button type="button" style="background:none; border:none; color:var(--crimson); font-weight:700; font-size:0.84rem; cursor:pointer;" onclick="removeEpisodeRow(${idx})">🗑️ ژێبرن</button>
           </div>
           <input type="text" class="field-ctrl" placeholder="ناڤێ ئەلقێ..." value="${ep.name || ''}" oninput="updateEpisodeField(${idx}, 'name', this.value)" />
           <input type="text" class="field-ctrl" placeholder="لینکێ ڤیدیۆیا ئەلقێ..." value="${ep.url || ''}" oninput="updateEpisodeField(${idx}, 'url', this.value)" />
-          <label class="btn-3d-gold" style="padding:8px 12px; font-size:0.86rem; cursor:pointer;">
+          <label class="btn-3d-gold" style="padding:8px 12px; font-size:0.84rem; cursor:pointer;">
             <span>📹 Upload Video ئەلقا ${idx + 1}</span>
             <input type="file" accept="video/*" style="display:none;" onchange="handleEpisodeVideoUpload(this, ${idx})" />
           </label>
@@ -1860,18 +1863,18 @@
       const list = document.getElementById('admin-items-list');
       if (!list) return;
       if (mediaItems.length === 0) {
-        list.innerHTML = `<div style="color:var(--ink-soft); text-align:center; padding:12px; font-size:0.92rem;">چ بەرهەم نینن.</div>`;
+        list.innerHTML = `<div style="color:var(--ink-soft); text-align:center; padding:12px; font-size:0.9rem;">چ بەرهەم نینن.</div>`;
         return;
       }
       list.innerHTML = mediaItems.map(item => `
         <div class="manage-row">
           <div style="min-width:0; flex:1;">
-            <strong style="font-size:0.98rem; color:var(--crimson-deep);">${item.title}</strong>
-            <div style="font-size:0.82rem; color:var(--ink-soft);">${item.type === 'series' ? '📺 زنجیرە' : '🎬 فلم'} • ${item.year || ''}</div>
+            <strong style="font-size:0.95rem; color:var(--crimson-deep);">${item.title}</strong>
+            <div style="font-size:0.8rem; color:var(--ink-soft);">${item.type === 'series' ? '📺 زنجیرە' : '🎬 فلم'} • ${item.year || ''}</div>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn-3d-gold" style="padding:6px 12px; font-size:0.84rem;" onclick="editMediaItem('${item.id}')">✏️ Edit</button>
-            <button class="btn-3d-royal" style="padding:6px 12px; font-size:0.84rem;" onclick="deleteMediaItem('${item.id}')">🗑️ Delete</button>
+            <button class="btn-3d-gold" style="padding:6px 11px; font-size:0.82rem;" onclick="editMediaItem('${item.id}')">✏️ Edit</button>
+            <button class="btn-3d-royal" style="padding:6px 11px; font-size:0.82rem;" onclick="deleteMediaItem('${item.id}')">🗑️ Delete</button>
           </div>
         </div>
       `).join('');
