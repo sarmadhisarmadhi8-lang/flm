@@ -1284,13 +1284,8 @@
 
         <div id="movie-video-fields">
           <div class="field-block">
-            <label class="field-lbl">ڤیدیۆیا فلمی (لینک یان Upload Video)</label>
-            <input type="text" id="item-video-url" class="field-ctrl" placeholder="لینکێ ڤیدیۆیێ..." style="margin-bottom:7px;" />
-            <label class="btn-3d-gold" style="width:100%; cursor:pointer;">
-              <span>📹 Upload Video ژ ئەلبوومی</span>
-              <input type="file" accept="video/*" style="display:none;" onchange="handleMainVideoUpload(this)" />
-            </label>
-            <div id="main-video-status" style="font-size:0.82rem; color:#146c43; margin-top:4px;"></div>
+            <label class="field-lbl">لینکێ ڤیدیۆیا فلمی (YouTube یان لینکێ ڕاستەوخۆ)</label>
+            <input type="text" id="item-video-url" class="field-ctrl" placeholder="https://www.youtube.com/watch?v=... یان لینکێ ڤیدیۆیێ" />
           </div>
         </div>
 
@@ -1308,7 +1303,7 @@
         </div>
 
         <button type="button" class="btn-3d-royal" id="save-item-btn" style="width:100%;" onclick="saveMediaItem()">
-          <span>💾 پاراستن د Firebase دا</span>
+          <span>💾 پاراستن د Database دا</span>
         </button>
       </div>
 
@@ -1373,7 +1368,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
     import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-    import { getStorage, ref as sRef, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCjRKc43S71-5geNcCK9ITZZqin0PRtqMI",
@@ -1389,7 +1383,6 @@
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (e) {}
     const db = getDatabase(app);
-    const storage = getStorage(app);
 
     let mediaItems = [];
     let currentFilter = 'all';
@@ -1662,11 +1655,7 @@
             <button type="button" style="background:none; border:none; color:var(--crimson); font-weight:700; font-size:0.84rem; cursor:pointer;" onclick="removeEpisodeRow(${idx})">🗑️ ژێبرن</button>
           </div>
           <input type="text" class="field-ctrl" placeholder="ناڤێ ئەلقێ..." value="${ep.name || ''}" oninput="updateEpisodeField(${idx}, 'name', this.value)" />
-          <input type="text" class="field-ctrl" placeholder="لینکێ ڤیدیۆیا ئەلقێ..." value="${ep.url || ''}" oninput="updateEpisodeField(${idx}, 'url', this.value)" />
-          <label class="btn-3d-gold" style="padding:8px 12px; font-size:0.84rem; cursor:pointer;">
-            <span>📹 Upload Video ئەلقا ${idx + 1}</span>
-            <input type="file" accept="video/*" style="display:none;" onchange="handleEpisodeVideoUpload(this, ${idx})" />
-          </label>
+          <input type="text" class="field-ctrl" placeholder="لینکێ ڤیدیۆیا ئەلقێ (YouTube یان لینک)..." value="${ep.url || ''}" oninput="updateEpisodeField(${idx}, 'url', this.value)" />
         </div>
       `).join('');
     };
@@ -1719,54 +1708,6 @@
       document.getElementById('poster-upload-status').textContent = '✅ وێنە ئامادە بوو!';
     };
 
-    function uploadVideoToFirebaseStorage(file, onProgress) {
-      return new Promise((resolve, reject) => {
-        const fileRef = sRef(storage, `cinema_videos/${Date.now()}_${file.name}`);
-        const uploadTask = uploadBytesResumable(fileRef, file);
-        uploadTask.on('state_changed',
-          (snapshot) => {
-            const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
-            if (onProgress) onProgress(pct);
-          },
-          (error) => reject(error),
-          async () => {
-            const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-            resolve(downloadURL);
-          }
-        );
-      });
-    }
-
-    window.handleMainVideoUpload = async function(input) {
-      const file = input.files[0];
-      if (!file) return;
-      const statusEl = document.getElementById('main-video-status');
-      try {
-        const url = await uploadVideoToFirebaseStorage(file, (pct) => {
-          statusEl.textContent = `⏳ بارکرنا ڤیدیۆیێ: ${pct}%`;
-        });
-        document.getElementById('item-video-url').value = url;
-        statusEl.textContent = '✅ ڤیدیۆ هاتە بارکرن!';
-      } catch (err) {
-        statusEl.textContent = '❌ کێشە د Storage دا هەیە.';
-      }
-    };
-
-    window.handleEpisodeVideoUpload = async function(input, idx) {
-      const file = input.files[0];
-      if (!file) return;
-      try {
-        const url = await uploadVideoToFirebaseStorage(file, (pct) => {
-          window.showToast(`⏳ ئەلقا ${idx + 1}: ${pct}%`);
-        });
-        formEpisodes[idx].url = url;
-        window.renderAdminEpisodes();
-        window.showToast(`✅ ئەلقا ${idx + 1} هاتە بارکرن!`);
-      } catch (err) {
-        window.showToast('❌ کێشە د بارکرنێ دا چێبوو.');
-      }
-    };
-
     window.saveMediaItem = async function() {
       const title = document.getElementById('item-title').value.trim();
       if (!title) {
@@ -1802,7 +1743,7 @@
         window.resetAdminForm();
         window.filterType('all', false);
       } catch (e) {
-        window.showToast('❌ کێشە د Firebase دا هەیە!');
+        window.showToast('❌ کێشە د Database دا هەیە!');
       } finally {
         btn.disabled = false;
       }
@@ -1854,7 +1795,6 @@
       document.getElementById('item-video-url').value = '';
       document.getElementById('item-desc').value = '';
       document.getElementById('poster-upload-status').textContent = '';
-      document.getElementById('main-video-status').textContent = '';
       formEpisodes = [];
       window.setFormMediaType('movie');
     };
