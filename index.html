@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سینەما من • فلم و زنجیرە 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-cream: #fcf9f2;
+      --crimson: #9e0b1c;
+      --crimson-deep: #5e040f;
+      --gold: #d4af37;
+      --gold-bright: #f7e193;
+      --gold-deep: #8f6b0c;
+      --ink: #1a1112;
+      --ink-soft: #635355;
+      --glass-white: rgba(255, 255, 255, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(158, 11, 28, 0.12) 0%, transparent 42%),
+        linear-gradient(180deg, #ffffff 0%, #fcf8ef 50%, #f8eef0 100%);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.55;
+      perspective: 1200px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* ================= 1. BIG 3D SPLASH SCREEN ================= */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: radial-gradient(circle at center, #ffffff 0%, #fbf4e4 55%, #f3e1e4 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
+    }
+
+    #splash-screen.hide-splash {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-orbit-wrap {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 26px;
+      transform-style: preserve-3d;
+    }
+
+    .splash-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3.5px dashed var(--gold);
+      animation: spinRing 8s linear infinite;
+    }
+
+    .splash-ring-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(158, 11, 28, 0.25);
+      border-top-color: var(--crimson);
+      animation: spinRingReverse 3s linear infinite;
+    }
+
+    @keyframes spinRing { 100% { transform: rotate(360deg); } }
+    @keyframes spinRingReverse { 100% { transform: rotate(-360deg); } }
+
+    .splash-cube-3d {
+      width: 102px;
+      height: 102px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+      border: 3px solid var(--gold);
+      box-shadow:
+        0 12px 0 #3d0209,
+        0 24px 40px rgba(158, 11, 28, 0.36),
+        inset 0 2px 8px rgba(247, 225, 147, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: hover3D 2s ease-in-out infinite;
+    }
+
+    @keyframes hover3D {
+      0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+      50% { transform: translateY(-8px) rotateX(8deg) rotateY(-8deg); }
+    }
+
+    .splash-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--crimson-deep), var(--crimson), var(--gold-deep));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .splash-sub {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--gold-deep);
+      margin-top: 6px;
+      margin-bottom: 24px;
+    }
+
+    .splash-loader-track {
+      width: 250px;
+      height: 10px;
+      background: rgba(212, 175, 55, 0.22);
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      overflow: hidden;
+    }
+
+    .splash-loader-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson));
+      animation: splashFill 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes splashFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    /* ================= 2. BIG 3D WELCOME STAGE ================= */
+    #welcome-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 90000;
+      background: radial-gradient(circle at 50% 20%, #ffffff 0%, #fcf5e6 55%, #f4e3e6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      overflow-y: auto;
+    }
+
+    #welcome-screen.hidden-welcome {
+      display: none !important;
+    }
+
+    .welcome-stage-3d {
+      width: 100%;
+      max-width: 540px;
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
+      border: 3px solid var(--gold);
+      border-radius: 36px;
+      padding: 40px 28px;
+      text-align: center;
+      position: relative;
+      box-shadow:
+        0 16px 0 #e2cc8e,
+        0 32px 68px rgba(158, 11, 28, 0.22),
+        inset 0 2px 0 #ffffff;
+      transform-style: preserve-3d;
+    }
+
+    .welcome-badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #fff8e1, #faecc0);
+      border: 1.8px solid var(--gold);
+      color: var(--gold-deep);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 0 #d9be6c;
+    }
+
+    .cinema-emblem-3d {
+      width: 154px;
+      height: 154px;
+      margin: 0 auto 24px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, var(--crimson) 0%, #47020a 100%);
+      border: 3.5px solid var(--gold);
+      box-shadow:
+        0 12px 0 var(--gold-deep),
+        0 24px 40px rgba(158, 11, 28, 0.34),
+        inset 0 3px 12px rgba(247, 225, 147, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cinema-emblem-3d::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: rotate(25deg);
+      animation: sheenSweep 3.5s infinite;
+    }
+
+    @keyframes sheenSweep {
+      0% { left: -60%; }
+      45%, 100% { left: 140%; }
+    }
+
+    .welcome-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--crimson-deep);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .welcome-subtitle {
+      font-size: 1.12rem;
+      color: var(--ink-soft);
+      margin-bottom: 30px;
+      line-height: 1.65;
+    }
+
+    /* ================= TACTILE 3D BUTTONS ================= */
+    .btn-3d-royal {
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+      color: #ffffff;
+      border: 2.2px solid var(--gold);
+      border-radius: 18px;
+      padding: 15px 34px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow:
+        0 7px 0 #3d0209,
+        0 14px 26px rgba(158, 11, 28, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .btn-3d-royal:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-3d-royal:active {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 #3d0209;
+    }
+
+    .btn-3d-gold {
+      background: linear-gradient(135deg, #faeaab 0%, var(--gold) 100%);
+      color: #361703;
+      border: 1.8px solid #ab8214;
+      border-radius: 15px;
+      padding: 11px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow:
+        0 5px 0 #8c680b,
+        0 8px 16px rgba(212, 175, 55, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .btn-3d-gold:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #8c680b;
+    }
+
+    /* ================= FLOATING 3D GLASS HEADER ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--glass-white);
+      backdrop-filter: blur(14px);
+      border-bottom: 2.2px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 8px 25px rgba(158, 11, 28, 0.08);
+      padding: 14px 20px;
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-3d-trigger {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      user-select: none;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--crimson), var(--crimson-deep));
+      border: 2.2px solid var(--gold);
+      box-shadow: 0 5px 0 #3d0209, 0 8px 16px rgba(158, 11, 28, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--crimson-deep);
+      line-height: 1.15;
+    }
+
+    .brand-tag {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gold-deep);
+    }
+
+    .menu-btn-3d {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, #ffffff, #fcf6e6);
+      border: 2px solid var(--gold);
+      box-shadow: 0 4px 0 #cfa944, 0 6px 14px rgba(212, 175, 55, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .menu-btn-3d span {
+      width: 22px;
+      height: 3px;
+      background: var(--crimson);
+      border-radius: 4px;
+    }
+
+    /* ================= CLEAN SIDE DRAWER ================= */
+    #drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 6, 8, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 900;
+      display: none;
+    }
+
+    #drawer-backdrop.open {
+      display: block;
+    }
+
+    #side-drawer {
+      position: fixed;
+      top: 0;
+      right: -320px;
+      width: 295px;
+      max-width: 85vw;
+      height: 100vh;
+      background: linear-gradient(180deg, #ffffff 0%, #fcf8ef 100%);
+      border-left: 2.5px solid var(--gold);
+      z-index: 950;
+      padding: 22px 18px;
+      transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    #side-drawer.open {
+      right: 0;
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .drawer-x {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      background: #fff8e7;
+      color: var(--crimson);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drawer-link {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1.8px solid rgba(212, 175, 55, 0.6);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 0 #e6d192;
+    }
+
+    .drawer-link.active {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #ffffff;
+      border-color: var(--gold);
+      box-shadow: 0 4px 0 #3d0209;
+    }
+
+    /* ================= MAIN STAGE ================= */
+    .main-stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 20px 80px;
+    }
+
+    .sponsor-card-3d {
+      display: none;
+      margin-bottom: 24px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 9px 0 #e2cc8e, 0 18px 36px rgba(158, 11, 28, 0.14);
+      background: #fff;
+      position: relative;
+    }
+
+    .sponsor-card-3d.visible {
+      display: block;
+    }
+
+    .sponsor-card-3d img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sponsor-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .hero-spotlight-3d {
+      display: none;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, #ffffff 0%, #fdf8ec 60%, #faeff0 100%);
+      border: 2.5px solid var(--gold);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow:
+        0 11px 0 #e2cc8e,
+        0 22px 44px rgba(158, 11, 28, 0.15);
+      grid-template-columns: 185px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-spotlight-3d.visible {
+      display: grid;
+    }
+
+    @media (max-width: 600px) {
+      .hero-spotlight-3d {
+        grid-template-columns: 125px 1fr;
+        gap: 16px;
+        padding: 18px;
+      }
+    }
+
+    .hero-poster-3d {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.24);
+      transform: rotateY(-5deg);
+    }
+
+    .hero-poster-3d img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(158, 11, 28, 0.1);
+      color: var(--crimson);
+      border: 1px solid rgba(158, 11, 28, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--crimson-deep);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .toolbar-3d {
+      background: #ffffff;
+      border: 2.2px solid rgba(212, 175, 55, 0.65);
+      border-radius: 24px;
+      padding: 18px;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 0 #ead79c, 0 16px 32px rgba(158, 11, 28, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-box-3d {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      background: var(--bg-cream);
+      font-size: 1.05rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-box-3d:focus {
+      border-color: var(--crimson);
+      background: #ffffff;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-3d {
+      padding: 10px 20px;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      background: #ffffff;
+      color: var(--crimson-deep);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #dfc575;
+    }
+
+    .pill-3d.active {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #ffffff;
+      box-shadow: 0 4px 0 #3d0209;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #146c43;
+      background: #eaf7f0;
+      border: 1px solid #a6d5be;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    /* ================= BIG 3D MEDIA CARDS ================= */
+    .cinema-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+      width: 100%;
+    }
+
+    @media (max-width: 560px) {
+      .cinema-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .movie-card-3d {
+      background: #ffffff;
+      border: 2.2px solid var(--gold);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow:
+        0 9px 0 #e3cd8f,
+        0 16px 30px rgba(158, 11, 28, 0.15);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      min-width: 0;
+    }
+
+    .movie-card-3d:hover {
+      box-shadow:
+        0 13px 0 var(--gold),
+        0 24px 40px rgba(158, 11, 28, 0.25);
+    }
+
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 3;
+    }
+
+    .movie-card-3d:hover .card-glare {
+      opacity: 1;
+    }
+
+    .poster-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: linear-gradient(145deg, #f8efe0, #f3e1e4);
+      overflow: hidden;
+    }
+
+    .poster-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .movie-card-3d:hover .poster-frame img {
+      transform: scale(1.05);
+    }
+
+    .poster-overlay-play {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(45, 3, 9, 0.72) 0%, transparent 55%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 16px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .movie-card-3d:hover .poster-overlay-play {
+      opacity: 1;
+    }
+
+    .play-circle-3d {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: var(--crimson-deep);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+
+    .badge-type-3d {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #ffffff;
+      border: 1.5px solid var(--gold);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-rate-3d {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.96);
+      color: #7c5800;
+      border: 1.5px solid var(--gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .card-info {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
+    }
+
+    .card-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--crimson-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-sub {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .empty-stage {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 54px 24px;
+      background: #ffffff;
+      border: 2.2px dashed var(--gold);
+      border-radius: 26px;
+      color: var(--ink-soft);
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(20, 5, 8, 0.76);
+      backdrop-filter: blur(7px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-window-3d {
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #ffffff 0%, #fcf8ef 100%);
+      border: 2.5px solid var(--gold);
+      border-radius: 28px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 0 #d5bc75, 0 26px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .modal-x-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #fff3f4;
+      border: 1.8px solid var(--crimson);
+      color: var(--crimson);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .player-screen-3d {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #080506;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2.5px solid var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .player-screen-3d iframe,
+    .player-screen-3d video {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .ep-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .ep-chip-3d {
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1.8px solid var(--gold);
+      background: #ffffff;
+      color: var(--crimson-deep);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #dfc575;
+    }
+
+    .ep-chip-3d.active {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #ffffff;
+      box-shadow: 0 3px 0 #3d0209;
+    }
+
+    /* ================= ADMIN CARDS ================= */
+    .admin-box-3d {
+      background: #ffffff;
+      border: 1.8px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 5px 0 #ead79c;
+    }
+
+    .admin-box-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--crimson-deep);
+      margin-bottom: 12px;
+    }
+
+    .field-block {
+      margin-bottom: 12px;
+    }
+
+    .field-lbl {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .field-ctrl {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1.6px solid #dfc476;
+      background: #fffdf9;
+      font-size: 0.98rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field-ctrl:focus {
+      border-color: var(--crimson);
+      background: #ffffff;
+    }
+
+    .switch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .switch-opt {
+      padding: 11px;
+      border-radius: 13px;
+      border: 1.8px solid var(--gold);
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .switch-opt.active {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #ffffff;
+    }
+
+    .ep-editor-card {
+      background: #fffdf7;
+      border: 1.5px solid #e2c878;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fffdf9;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+
+    .edit-alert {
+      display: none;
+      background: #fff3cd;
+      border: 1.8px solid var(--gold);
+      color: #664d03;
+      padding: 10px 13px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .edit-alert.active {
+      display: flex;
+    }
+
+    .toast-3d {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+      color: #ffffff;
+      border: 2px solid var(--gold);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      z-index: 999999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: transform 0.28s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-3d.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 1. BIG 3D SPLASH SCREEN ================= -->
+  <div id="splash-screen" onclick="finishSplash()">
+    <div class="splash-orbit-wrap">
+      <div class="splash-ring-outer"></div>
+      <div class="splash-ring-inner"></div>
+      <div class="splash-cube-3d">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#f7e193" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="3"></rect>
+          <line x1="7" y1="2" x2="7" y2="22"></line>
+          <line x1="17" y1="2" x2="17" y2="22"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+        </svg>
+      </div>
+    </div>
+    <div class="splash-title" id="splash-site-name">سینەما من</div>
+    <div class="splash-sub" id="splash-site-sub">فلم و زنجیرە • 3D</div>
+    <div class="splash-loader-track">
+      <div class="splash-loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- ================= 2. BIG 3D WELCOME STAGE ================= -->
+  <div id="welcome-screen">
+    <div class="welcome-stage-3d">
+      <div class="welcome-badge-top">✨ پلاتفۆرما سینەمایی یا 3D</div>
+      <div class="cinema-emblem-3d">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#f7e193" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 11v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8H4Z" fill="rgba(247,225,147,0.2)"/>
+          <path d="m4 11-.88-2.87a2 2 0 0 1 1.33-2.5l11.48-3.5a2 2 0 0 1 2.5 1.32l.87 2.87L4 11.01Z"/>
+          <polygon points="10 14 15 16.5 10 19 10 14" fill="#f7e193"/>
+        </svg>
+      </div>
+      <h1 class="welcome-title">تۆ ب خێرهاتی بۆ <span id="welcome-site-name">سینەما من</span></h1>
+      <p class="welcome-subtitle">تەماشەکرنا باشترین فلم و زنجیران ب دیزاینەکا سێ ڕەهەندی یا نایاب و کوالێتیەکا بلند.</p>
+      <button class="btn-3d-royal" onclick="enterCinema()">
+        <span>دەستپێبکە</span>
+        <span>🎬</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-3d-trigger" onclick="handleBrandSecretTap()">
+        <div class="brand-emblem">🎬</div>
+        <div style="min-width:0;">
+          <div class="brand-name" id="header-site-name">سینەما من</div>
+          <div class="brand-tag" id="header-site-sub">فلم و زنجیرە • 3D</div>
+        </div>
+      </div>
+
+      <button class="menu-btn-3d" onclick="toggleDrawer(true)" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= CLEAN SIDE DRAWER ================= -->
+  <div id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <aside id="side-drawer">
+    <div class="drawer-top">
+      <strong style="font-size:1.12rem; color:var(--crimson-deep);">لیستا سەرەکی</strong>
+      <button class="drawer-x" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <button class="drawer-link active" id="nav-all" onclick="filterType('all', true)">
+      <span>✨</span>
+      <span>هەمی</span>
+    </button>
+    <button class="drawer-link" id="nav-movie" onclick="filterType('movie', true)">
+      <span>🎬</span>
+      <span>فلم</span>
+    </button>
+    <button class="drawer-link" id="nav-series" onclick="filterType('series', true)">
+      <span>📺</span>
+      <span>زنجیرە</span>
+    </button>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-stage">
+    <a id="sponsor-banner-link" class="sponsor-card-3d" href="#" target="_blank" rel="noopener">
+      <span class="sponsor-pill">سپۆنسەر</span>
+      <img id="sponsor-banner-img" src="" alt="Sponsor Banner" />
+    </a>
+
+    <section id="hero-spotlight" class="hero-spotlight-3d"></section>
+
+    <div class="toolbar-3d">
+      <input type="text" id="search-input" class="search-box-3d" placeholder="🔍 ل ناڤێ فلم یان زنجیرێ بگەڕێ..." oninput="renderMediaGrid()" />
+      <div class="filter-row">
+        <div class="filter-pills">
+          <button class="pill-3d active" id="tab-all" onclick="filterType('all', false)">هەمی</button>
+          <button class="pill-3d" id="tab-movie" onclick="filterType('movie', false)">🎬 فلم</button>
+          <button class="pill-3d" id="tab-series" onclick="filterType('series', false)">📺 زنجیرە</button>
+        </div>
+        <div class="status-chip" id="firebase-status-badge">
+          <span>🟢</span>
+          <span>Firebase Live</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cinema-grid" id="media-grid">
+      <div class="empty-stage">چاڤەڕێ بە، داتا دهێنە خواردن...</div>
+    </div>
+  </main>
+
+  <!-- ================= WATCH PLAYER MODAL ================= -->
+  <div class="modal-backdrop" id="player-modal">
+    <div class="modal-window-3d">
+      <div class="modal-head">
+        <h2 id="player-title" style="font-size:1.25rem; color:var(--crimson-deep);">ناڤێ فلمی</h2>
+        <button class="modal-x-btn" onclick="closePlayer()">✕</button>
+      </div>
+
+      <div class="player-screen-3d" id="video-container"></div>
+
+      <div id="player-episodes-section" style="display:none; margin-bottom:14px;">
+        <strong style="color:var(--crimson-deep); font-size:1rem;">📺 ئەلقەیێن زنجیرێ:</strong>
+        <div class="ep-selector-grid" id="player-episodes-grid"></div>
+      </div>
+
+      <div style="background:#ffffff; border:1.5px solid rgba(212,175,55,0.55); border-radius:15px; padding:14px;">
+        <div id="player-meta" style="font-weight:700; font-size:0.92rem; color:var(--gold-deep); margin-bottom:6px;"></div>
+        <p id="player-desc" style="color:var(--ink); font-size:0.98rem; line-height:1.65;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN LOGIN MODAL ================= -->
+  <div class="modal-backdrop" id="login-modal">
+    <div class="modal-window-3d" style="max-width:400px; text-align:center;">
+      <div class="modal-head">
+        <h3 style="font-size:1.12rem; color:var(--crimson-deep);">🔐 کۆنترۆلا ئەدمینی</h3>
+        <button class="modal-x-btn" onclick="closeModal('login-modal')">✕</button>
+      </div>
+      <p style="margin-bottom:12px; font-size:0.96rem; color:var(--ink-soft);">پەیڤا نهێنی بنڤیسە:</p>
+      <input type="password" id="admin-pass-input" class="field-ctrl" placeholder="••••" style="text-align:center; font-size:1.25rem; margin-bottom:14px;" />
+      <button class="btn-3d-royal" style="width:100%;" onclick="verifyAdminLogin()">چوونا ژوور</button>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN PANEL MODAL ================= -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal-window-3d">
+      <div class="modal-head">
+        <h2 style="font-size:1.2rem; color:var(--crimson-deep);">⚙️ کۆنترۆلا ئەدمینی</h2>
+        <button class="modal-x-btn" onclick="closeModal('admin-modal')">✕</button>
+      </div>
+
+      <div class="admin-box-3d">
+        <div class="admin-box-title" id="form-mode-title">➕ زێدەکرنا فلم یان زنجیرەکا نوی</div>
+
+        <div class="edit-alert" id="edit-mode-banner">
+          <span>✏️ دەستکاریکرنا: <strong id="editing-item-name"></strong></span>
+          <button class="btn-3d-gold" style="padding:6px 12px; font-size:0.85rem;" onclick="resetAdminForm()">پاشگەزبوون</button>
+        </div>
+
+        <div class="switch-grid">
+          <button type="button" class="switch-opt active" id="btn-type-movie" onclick="setFormMediaType('movie')">🎬 فلم</button>
+          <button type="button" class="switch-opt" id="btn-type-series" onclick="setFormMediaType('series')">📺 زنجیرە</button>
+        </div>
+
+        <div class="field-block">
+          <label class="field-lbl">ناڤ *</label>
+          <input type="text" id="item-title" class="field-ctrl" placeholder="ناڤێ فلم یان زنجیرێ..." />
+        </div>
+
+        <div class="field-block">
+          <label class="field-lbl">جۆر / بەش</label>
+          <select id="item-category" class="field-ctrl">
+            <option value="ئەکشن">ئەکشن</option>
+            <option value="دراما">دراما</option>
+            <option value="کۆمیدی">کۆمیدی</option>
+            <option value="ترسناک">ترسناک</option>
+            <option value="زانستی">زانستی</option>
+            <option value="ئەنیمەیشن">ئەنیمەیشن</option>
+          </select>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field-block">
+            <label class="field-lbl">سال</label>
+            <input type="text" id="item-year" class="field-ctrl" value="2026" />
+          </div>
+          <div class="field-block">
+            <label class="field-lbl">هەڵسەنگاندن</label>
+            <input type="text" id="item-rating" class="field-ctrl" value="8.5" />
+          </div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-lbl">وێنەیێ پۆستەری (لینک یان ئەلبووم)</label>
+          <input type="text" id="item-poster-url" class="field-ctrl" placeholder="لینکێ وێنەی..." style="margin-bottom:8px;" />
+          <label class="btn-3d-gold" style="width:100%; cursor:pointer;">
+            <span>🖼️ هەڵبژاردنا وێنەی ژ ئەلبوومی</span>
+            <input type="file" accept="image/*" style="display:none;" onchange="handlePosterUpload(this)" />
+          </label>
+          <div id="poster-upload-status" style="font-size:0.86rem; color:#146c43; margin-top:4px;"></div>
+        </div>
+
+        <div id="movie-video-fields">
+          <div class="field-block">
+            <label class="field-lbl">ڤیدیۆیا فلمی (لینک یان Upload Video)</label>
+            <input type="text" id="item-video-url" class="field-ctrl" placeholder="لینکێ ڤیدیۆیێ..." style="margin-bottom:8px;" />
+            <label class="btn-3d-gold" style="width:100%; cursor:pointer;">
+              <span>📹 Upload Video ژ ئەلبوومی</span>
+              <input type="file" accept="video/*" style="display:none;" onchange="handleMainVideoUpload(this)" />
+            </label>
+            <div id="main-video-status" style="font-size:0.86rem; color:#146c43; margin-top:4px;"></div>
+          </div>
+        </div>
+
+        <div id="series-episodes-fields" style="display:none;">
+          <label class="field-lbl">📺 ئەلقەیێن زنجیرێ:</label>
+          <div id="admin-episodes-list"></div>
+          <button type="button" class="btn-3d-gold" style="width:100%; margin-bottom:12px;" onclick="addEpisodeRow()">
+            <span>+ زێدەکرنا ئەلقەیەکا دی</span>
+          </button>
+        </div>
+
+        <div class="field-block">
+          <label class="field-lbl">چیرۆک</label>
+          <textarea id="item-desc" class="field-ctrl" rows="2" placeholder="کورتیەک ل سەر چیرۆکێ..."></textarea>
+        </div>
+
+        <button type="button" class="btn-3d-royal" id="save-item-btn" style="width:100%;" onclick="saveMediaItem()">
+          <span>💾 پاراستن د Firebase دا</span>
+        </button>
+      </div>
+
+      <div class="admin-box-3d">
+        <div class="admin-box-title">📋 هەمی فلم و زنجیرە (Edit & Delete)</div>
+        <div id="admin-items-list"></div>
+      </div>
+
+      <div class="admin-box-3d">
+        <div class="admin-box-title">📢 بەشێ سپۆنسەر و ریکلامان</div>
+        <div class="field-block">
+          <label class="field-lbl">وێنەیێ سپۆنسەری</label>
+          <input type="text" id="sponsor-img-input" class="field-ctrl" placeholder="لینکێ وێنەی..." style="margin-bottom:8px;" />
+          <label class="btn-3d-gold" style="width:100%; cursor:pointer;">
+            <span>🖼️ بارکرنا وێنەیێ سپۆنسەری</span>
+            <input type="file" accept="image/*" style="display:none;" onchange="handleSponsorUpload(this)" />
+          </label>
+        </div>
+        <div class="field-block">
+          <label class="field-lbl">لینکێ کلیککرنێ</label>
+          <input type="text" id="sponsor-link-input" class="field-ctrl" placeholder="https://..." />
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn-3d-royal" style="flex:1;" onclick="saveSponsorSettings()">پاراستن</button>
+          <button type="button" class="btn-3d-gold" onclick="clearSponsorSettings()">ژێبرن</button>
+        </div>
+      </div>
+
+      <div class="admin-box-3d">
+        <div class="admin-box-title">🛠️ ڕێکخستنێن وێبسایتی و پاسۆرد</div>
+        <div class="field-block">
+          <label class="field-lbl">ناڤێ وێبسایتی</label>
+          <input type="text" id="setting-site-name" class="field-ctrl" value="سینەما من" />
+        </div>
+        <div class="field-block">
+          <label class="field-lbl">ژێرناڤ</label>
+          <input type="text" id="setting-site-sub" class="field-ctrl" value="فلم و زنجیرە • 3D" />
+        </div>
+        <div class="field-block">
+          <label class="field-lbl">پەیڤا نهێنی</label>
+          <input type="text" id="setting-admin-pass" class="field-ctrl" value="1234" />
+        </div>
+        <button type="button" class="btn-3d-royal" style="width:100%;" onclick="saveSiteSettings()">پاراستنا ڕێکخستنان</button>
+      </div>
+
+      <div class="admin-box-3d" style="margin-bottom:0;">
+        <div class="admin-box-title">📦 پاشەکەوتکرن و ڤەگەڕاندن (Backup)</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <button type="button" class="btn-3d-gold" onclick="exportBackupJSON()">⬇️ Export</button>
+          <label class="btn-3d-gold" style="cursor:pointer;">
+            <span>⬆️ Import</span>
+            <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(this)" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-3d" id="toast-msg"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getStorage, ref as sRef, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCjRKc43S71-5geNcCK9ITZZqin0PRtqMI",
+      authDomain: "flm98-f1673.firebaseapp.com",
+      databaseURL: "https://flm98-f1673-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "flm98-f1673",
+      storageBucket: "flm98-f1673.firebasestorage.app",
+      messagingSenderId: "797286694964",
+      appId: "1:797286694964:web:efe5f1c785786a3931ca61",
+      measurementId: "G-0Y48CP1HDL"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (e) {}
+    const db = getDatabase(app);
+    const storage = getStorage(app);
+
+    let mediaItems = [];
+    let currentFilter = 'all';
+    let editingId = null;
+    let formMediaType = 'movie';
+    let formEpisodes = [];
+    let siteSettings = { siteName: 'سینەما من', siteSub: 'فلم و زنجیرە • 3D', adminPass: '1234' };
+    let sponsorData = { img: '', link: '' };
+
+    const defaultPoster = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%239e0b1c"/><stop offset="100%" stop-color="%2347020a"/></linearGradient></defs><rect width="100%" height="100%" fill="url(%23g)"/><rect x="14" y="14" width="272" height="422" rx="18" fill="none" stroke="%23d4af37" stroke-width="3"/><text x="50%" y="48%" fill="%23f7e193" font-size="24" font-family="sans-serif" font-weight="bold" text-anchor="middle">🎬 CINEMA 3D</text></svg>';
+
+    window.finishSplash = function() {
+      const sp = document.getElementById('splash-screen');
+      if (sp) sp.classList.add('hide-splash');
+    };
+    setTimeout(window.finishSplash, 1550);
+
+    window.enterCinema = function() {
+      const ws = document.getElementById('welcome-screen');
+      if (ws) ws.classList.add('hidden-welcome');
+    };
+
+    window.showToast = function(msg) {
+      const t = document.getElementById('toast-msg');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    };
+
+    window.toggleDrawer = function(open) {
+      document.getElementById('side-drawer').classList.toggle('open', open);
+      document.getElementById('drawer-backdrop').classList.toggle('open', open);
+    };
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.remove('open');
+    };
+
+    let tapCount = 0;
+    let tapTimer = null;
+    window.handleBrandSecretTap = function() {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
+      if (tapCount >= 3) {
+        tapCount = 0;
+        window.toggleDrawer(false);
+        document.getElementById('admin-pass-input').value = '';
+        document.getElementById('login-modal').classList.add('open');
+      }
+    };
+
+    window.verifyAdminLogin = function() {
+      const entered = document.getElementById('admin-pass-input').value.trim();
+      if (entered === (siteSettings.adminPass || '1234')) {
+        window.closeModal('login-modal');
+        window.toggleDrawer(false);
+        document.getElementById('admin-modal').classList.add('open');
+        window.renderAdminList();
+      } else {
+        window.showToast('❌ پەیڤا نهێنی خەلەتە!');
+      }
+    };
+
+    onValue(ref(db, 'cinema_media'), (snapshot) => {
+      const val = snapshot.val();
+      mediaItems = [];
+      if (val) {
+        Object.keys(val).forEach((key) => {
+          mediaItems.push({ id: key, ...val[key] });
+        });
+        mediaItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+      window.renderHeroSpotlight();
+      window.renderMediaGrid();
+      window.renderAdminList();
+    }, () => {
+      document.getElementById('firebase-status-badge').innerHTML = '<span>⚠️</span><span>Rules بپشکنە</span>';
+    });
+
+    onValue(ref(db, 'cinema_settings'), (snapshot) => {
+      const val = snapshot.val();
+      if (val) {
+        siteSettings = { ...siteSettings, ...val };
+        document.getElementById('splash-site-name').textContent = siteSettings.siteName;
+        document.getElementById('splash-site-sub').textContent = siteSettings.siteSub;
+        document.getElementById('welcome-site-name').textContent = siteSettings.siteName;
+        document.getElementById('header-site-name').textContent = siteSettings.siteName;
+        document.getElementById('header-site-sub').textContent = siteSettings.siteSub;
+        document.title = siteSettings.siteName;
+
+        document.getElementById('setting-site-name').value = siteSettings.siteName;
+        document.getElementById('setting-site-sub').value = siteSettings.siteSub;
+        document.getElementById('setting-admin-pass').value = siteSettings.adminPass;
+      }
+    });
+
+    onValue(ref(db, 'cinema_sponsor'), (snapshot) => {
+      const val = snapshot.val();
+      const box = document.getElementById('sponsor-banner-link');
+      const img = document.getElementById('sponsor-banner-img');
+      if (val && val.img) {
+        sponsorData = val;
+        img.src = val.img;
+        box.href = val.link || '#';
+        box.classList.add('visible');
+        document.getElementById('sponsor-img-input').value = val.img;
+        document.getElementById('sponsor-link-input').value = val.link || '';
+      } else {
+        sponsorData = { img: '', link: '' };
+        box.classList.remove('visible');
+      }
+    });
+
+    window.filterType = function(type, fromDrawer) {
+      currentFilter = type;
+      ['all', 'movie', 'series'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('active', t === type);
+        document.getElementById('nav-' + t).classList.toggle('active', t === type);
+      });
+      if (fromDrawer) window.toggleDrawer(false);
+      window.renderMediaGrid();
+    };
+
+    window.renderHeroSpotlight = function() {
+      const hero = document.getElementById('hero-spotlight');
+      if (!mediaItems || mediaItems.length === 0) {
+        hero.classList.remove('visible');
+        return;
+      }
+      const featured = mediaItems[0];
+      const poster = featured.poster || defaultPoster;
+      const isSeries = featured.type === 'series';
+      hero.classList.add('visible');
+      hero.innerHTML = `
+        <div class="hero-poster-3d">
+          <img src="${poster}" alt="${featured.title}" />
+        </div>
+        <div style="min-width:0;">
+          <div class="hero-badge">🔥 نویترین • ${isSeries ? 'زنجیرە' : 'فلم'} • ⭐ ${featured.rating || '8.5'}</div>
+          <h2 class="hero-title">${featured.title}</h2>
+          <p class="hero-desc">${featured.desc || (featured.category + ' • ' + (featured.year || '2026'))}</p>
+          <button class="btn-3d-royal" style="padding:11px 22px; font-size:0.98rem;" onclick="openPlayer('${featured.id}')">
+            <span>▶ ئێستا تەماشە بکە</span>
+          </button>
+        </div>
+      `;
+    };
+
+    window.applyCardTilt = function(e, card) {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `translateY(-5px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+    };
+
+    window.resetCardTilt = function(card) {
+      card.style.transform = '';
+    };
+
+    window.renderMediaGrid = function() {
+      const grid = document.getElementById('media-grid');
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+
+      const filtered = mediaItems.filter(item => {
+        const matchType = currentFilter === 'all' || item.type === currentFilter;
+        const matchSearch = !q || (item.title || '').toLowerCase().includes(q) || (item.category || '').toLowerCase().includes(q);
+        return matchType && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-stage">هێشتا چ فلم یان زنجیرە د ڤی بەشی دا نینن.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isSeries = item.type === 'series';
+        const badgeText = isSeries ? `📺 زنجیرە (${(item.episodes || []).length})` : '🎬 فلم';
+        const poster = item.poster || defaultPoster;
+
+        return `
+          <div class="movie-card-3d"
+               onmousemove="applyCardTilt(event, this)"
+               onmouseleave="resetCardTilt(this)"
+               onclick="openPlayer('${item.id}')">
+            <div class="card-glare"></div>
+            <div class="poster-frame">
+              <img src="${poster}" alt="${item.title}" loading="lazy" />
+              <span class="badge-type-3d">${badgeText}</span>
+              <span class="badge-rate-3d">⭐ ${item.rating || '8.5'}</span>
+              <div class="poster-overlay-play">
+                <div class="play-circle-3d">▶</div>
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-name">${item.title}</div>
+              <div class="card-sub">${item.category || 'گشتی'} • ${item.year || '2026'}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    function buildVideoHTML(url) {
+      if (!url) return `<div style="color:#fff; display:flex; align-items:center; justify-content:center; height:100%; font-size:0.95rem;">چ ڤیدیۆ نەهاتینە دانان</div>`;
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) {
+        return `<iframe src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+      }
+      return `<video src="${url}" controls autoplay playsinline></video>`;
+    }
+
+    window.openPlayer = function(id) {
+      const item = mediaItems.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById('player-title').textContent = item.title;
+      document.getElementById('player-meta').textContent = `${item.type === 'series' ? 'زنجیرە' : 'فلم'} • ${item.category || ''} • ${item.year || ''} • ⭐ ${item.rating || ''}`;
+      document.getElementById('player-desc').textContent = item.desc || '';
+
+      const epSec = document.getElementById('player-episodes-section');
+      const epGrid = document.getElementById('player-episodes-grid');
+
+      if (item.type === 'series' && Array.isArray(item.episodes) && item.episodes.length > 0) {
+        epSec.style.display = 'block';
+        epGrid.innerHTML = item.episodes.map((ep, idx) => `
+          <button class="ep-chip-3d ${idx === 0 ? 'active' : ''}" onclick="playSeriesEpisode('${item.id}', ${idx}, this)">
+            ${ep.name || ('ئەلقا ' + (idx + 1))}
+          </button>
+        `).join('');
+        document.getElementById('video-container').innerHTML = buildVideoHTML(item.episodes[0].url);
+      } else {
+        epSec.style.display = 'none';
+        document.getElementById('video-container').innerHTML = buildVideoHTML(item.videoUrl);
+      }
+
+      document.getElementById('player-modal').classList.add('open');
+    };
+
+    window.playSeriesEpisode = function(itemId, epIndex, btnEl) {
+      const item = mediaItems.find(x => x.id === itemId);
+      if (!item || !item.episodes || !item.episodes[epIndex]) return;
+      document.querySelectorAll('#player-episodes-grid .ep-chip-3d').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.getElementById('video-container').innerHTML = buildVideoHTML(item.episodes[epIndex].url);
+    };
+
+    window.closePlayer = function() {
+      document.getElementById('video-container').innerHTML = '';
+      window.closeModal('player-modal');
+    };
+
+    window.setFormMediaType = function(type) {
+      formMediaType = type;
+      document.getElementById('btn-type-movie').classList.toggle('active', type === 'movie');
+      document.getElementById('btn-type-series').classList.toggle('active', type === 'series');
+      document.getElementById('movie-video-fields').style.display = type === 'movie' ? 'block' : 'none';
+      document.getElementById('series-episodes-fields').style.display = type === 'series' ? 'block' : 'none';
+      if (type === 'series' && formEpisodes.length === 0) {
+        window.addEpisodeRow();
+      }
+    };
+
+    window.renderAdminEpisodes = function() {
+      const box = document.getElementById('admin-episodes-list');
+      box.innerHTML = formEpisodes.map((ep, idx) => `
+        <div class="ep-editor-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.9rem; color:var(--crimson-deep);">ئەلقا ${idx + 1}</strong>
+            <button type="button" style="background:none; border:none; color:var(--crimson); font-weight:700; font-size:0.86rem; cursor:pointer;" onclick="removeEpisodeRow(${idx})">🗑️ ژێبرن</button>
+          </div>
+          <input type="text" class="field-ctrl" placeholder="ناڤێ ئەلقێ..." value="${ep.name || ''}" oninput="updateEpisodeField(${idx}, 'name', this.value)" />
+          <input type="text" class="field-ctrl" placeholder="لینکێ ڤیدیۆیا ئەلقێ..." value="${ep.url || ''}" oninput="updateEpisodeField(${idx}, 'url', this.value)" />
+          <label class="btn-3d-gold" style="padding:8px 12px; font-size:0.86rem; cursor:pointer;">
+            <span>📹 Upload Video ئەلقا ${idx + 1}</span>
+            <input type="file" accept="video/*" style="display:none;" onchange="handleEpisodeVideoUpload(this, ${idx})" />
+          </label>
+        </div>
+      `).join('');
+    };
+
+    window.addEpisodeRow = function() {
+      formEpisodes.push({ name: `ئەلقا ${formEpisodes.length + 1}`, url: '' });
+      window.renderAdminEpisodes();
+    };
+
+    window.removeEpisodeRow = function(idx) {
+      formEpisodes.splice(idx, 1);
+      window.renderAdminEpisodes();
+    };
+
+    window.updateEpisodeField = function(idx, key, val) {
+      if (formEpisodes[idx]) formEpisodes[idx][key] = val;
+    };
+
+    function compressImageToDataURL(file, maxWidth = 650) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handlePosterUpload = async function(input) {
+      const file = input.files[0];
+      if (!file) return;
+      document.getElementById('poster-upload-status').textContent = '⏳ وێنە دهێتە ئامادەکرن...';
+      const dataUrl = await compressImageToDataURL(file, 650);
+      document.getElementById('item-poster-url').value = dataUrl;
+      document.getElementById('poster-upload-status').textContent = '✅ وێنە ئامادە بوو!';
+    };
+
+    function uploadVideoToFirebaseStorage(file, onProgress) {
+      return new Promise((resolve, reject) => {
+        const fileRef = sRef(storage, `cinema_videos/${Date.now()}_${file.name}`);
+        const uploadTask = uploadBytesResumable(fileRef, file);
+        uploadTask.on('state_changed',
+          (snapshot) => {
+            const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+            if (onProgress) onProgress(pct);
+          },
+          (error) => reject(error),
+          async () => {
+            const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+            resolve(downloadURL);
+          }
+        );
+      });
+    }
+
+    window.handleMainVideoUpload = async function(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('main-video-status');
+      try {
+        const url = await uploadVideoToFirebaseStorage(file, (pct) => {
+          statusEl.textContent = `⏳ بارکرنا ڤیدیۆیێ: ${pct}%`;
+        });
+        document.getElementById('item-video-url').value = url;
+        statusEl.textContent = '✅ ڤیدیۆ هاتە بارکرن!';
+      } catch (err) {
+        statusEl.textContent = '❌ کێشە د Storage دا هەیە.';
+      }
+    };
+
+    window.handleEpisodeVideoUpload = async function(input, idx) {
+      const file = input.files[0];
+      if (!file) return;
+      try {
+        const url = await uploadVideoToFirebaseStorage(file, (pct) => {
+          window.showToast(`⏳ ئەلقا ${idx + 1}: ${pct}%`);
+        });
+        formEpisodes[idx].url = url;
+        window.renderAdminEpisodes();
+        window.showToast(`✅ ئەلقا ${idx + 1} هاتە بارکرن!`);
+      } catch (err) {
+        window.showToast('❌ کێشە د بارکرنێ دا چێبوو.');
+      }
+    };
+
+    window.saveMediaItem = async function() {
+      const title = document.getElementById('item-title').value.trim();
+      if (!title) {
+        window.showToast('⚠️ ناڤی بنڤیسە!');
+        return;
+      }
+
+      const payload = {
+        type: formMediaType,
+        title: title,
+        category: document.getElementById('item-category').value,
+        year: document.getElementById('item-year').value.trim() || '2026',
+        rating: document.getElementById('item-rating').value.trim() || '8.5',
+        poster: document.getElementById('item-poster-url').value.trim(),
+        videoUrl: formMediaType === 'movie' ? document.getElementById('item-video-url').value.trim() : '',
+        episodes: formMediaType === 'series' ? formEpisodes.filter(e => e.name || e.url) : [],
+        desc: document.getElementById('item-desc').value.trim(),
+        updatedAt: Date.now()
+      };
+
+      const btn = document.getElementById('save-item-btn');
+      btn.disabled = true;
+
+      try {
+        if (editingId) {
+          await update(ref(db, `cinema_media/${editingId}`), payload);
+          window.showToast('✅ هاتە دەستکاریکرن!');
+        } else {
+          payload.createdAt = Date.now();
+          await push(ref(db, 'cinema_media'), payload);
+          window.showToast('✅ ب سەرکەفتیانە هاتە زێدەکرن!');
+        }
+        window.resetAdminForm();
+        window.filterType('all', false);
+      } catch (e) {
+        window.showToast('❌ کێشە د Firebase دا هەیە!');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.editMediaItem = function(id) {
+      const item = mediaItems.find(x => x.id === id);
+      if (!item) return;
+
+      editingId = id;
+      document.getElementById('edit-mode-banner').classList.add('active');
+      document.getElementById('editing-item-name').textContent = item.title;
+      document.getElementById('form-mode-title').textContent = '✏️ دەستکاریکرنا بەرهەمی';
+
+      window.setFormMediaType(item.type || 'movie');
+      document.getElementById('item-title').value = item.title || '';
+      document.getElementById('item-category').value = item.category || 'ئەکشن';
+      document.getElementById('item-year').value = item.year || '2026';
+      document.getElementById('item-rating').value = item.rating || '8.5';
+      document.getElementById('item-poster-url').value = item.poster || '';
+      document.getElementById('item-video-url').value = item.videoUrl || '';
+      document.getElementById('item-desc').value = item.desc || '';
+
+      if (item.type === 'series') {
+        formEpisodes = Array.isArray(item.episodes) ? JSON.parse(JSON.stringify(item.episodes)) : [];
+        window.renderAdminEpisodes();
+      }
+
+      document.getElementById('admin-modal').querySelector('.modal-window-3d').scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deleteMediaItem = async function(id) {
+      if (!confirm('تە دڤێت ڤی بەرهەمی ژێببەی؟')) return;
+      try {
+        await remove(ref(db, `cinema_media/${id}`));
+        if (editingId === id) window.resetAdminForm();
+        window.showToast('🗑️ هاتە ژێبرن!');
+      } catch (e) {
+        window.showToast('❌ کێشە د ژێبرنێ دا چێبوو.');
+      }
+    };
+
+    window.resetAdminForm = function() {
+      editingId = null;
+      document.getElementById('edit-mode-banner').classList.remove('active');
+      document.getElementById('form-mode-title').textContent = '➕ زێدەکرنا فلم یان زنجیرەکا نوی';
+      document.getElementById('item-title').value = '';
+      document.getElementById('item-poster-url').value = '';
+      document.getElementById('item-video-url').value = '';
+      document.getElementById('item-desc').value = '';
+      document.getElementById('poster-upload-status').textContent = '';
+      document.getElementById('main-video-status').textContent = '';
+      formEpisodes = [];
+      window.setFormMediaType('movie');
+    };
+
+    window.renderAdminList = function() {
+      const list = document.getElementById('admin-items-list');
+      if (!list) return;
+      if (mediaItems.length === 0) {
+        list.innerHTML = `<div style="color:var(--ink-soft); text-align:center; padding:12px; font-size:0.92rem;">چ بەرهەم نینن.</div>`;
+        return;
+      }
+      list.innerHTML = mediaItems.map(item => `
+        <div class="manage-row">
+          <div style="min-width:0; flex:1;">
+            <strong style="font-size:0.98rem; color:var(--crimson-deep);">${item.title}</strong>
+            <div style="font-size:0.82rem; color:var(--ink-soft);">${item.type === 'series' ? '📺 زنجیرە' : '🎬 فلم'} • ${item.year || ''}</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-3d-gold" style="padding:6px 12px; font-size:0.84rem;" onclick="editMediaItem('${item.id}')">✏️ Edit</button>
+            <button class="btn-3d-royal" style="padding:6px 12px; font-size:0.84rem;" onclick="deleteMediaItem('${item.id}')">🗑️ Delete</button>
+          </div>
+        </div>
+      `).join('');
+    };
+
+    window.handleSponsorUpload = async function(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const dataUrl = await compressImageToDataURL(file, 1000);
+      document.getElementById('sponsor-img-input').value = dataUrl;
+      window.showToast('✅ وێنەیێ سپۆنسەری ئامادە بوو.');
+    };
+
+    window.saveSponsorSettings = async function() {
+      const img = document.getElementById('sponsor-img-input').value.trim();
+      const link = document.getElementById('sponsor-link-input').value.trim();
+      await set(ref(db, 'cinema_sponsor'), { img, link });
+      window.showToast('✅ سپۆنسەر هاتە پاراستن!');
+    };
+
+    window.clearSponsorSettings = async function() {
+      await remove(ref(db, 'cinema_sponsor'));
+      document.getElementById('sponsor-img-input').value = '';
+      document.getElementById('sponsor-link-input').value = '';
+      window.showToast('🗑️ سپۆنسەر هاتە ژێبرن!');
+    };
+
+    window.saveSiteSettings = async function() {
+      const siteName = document.getElementById('setting-site-name').value.trim() || 'سینەما من';
+      const siteSub = document.getElementById('setting-site-sub').value.trim() || 'فلم و زنجیرە • 3D';
+      const adminPass = document.getElementById('setting-admin-pass').value.trim() || '1234';
+      await set(ref(db, 'cinema_settings'), { siteName, siteSub, adminPass });
+      window.showToast('✅ ڕێکخستن هاتنە پاراستن!');
+    };
+
+    window.exportBackupJSON = function() {
+      const data = { mediaItems, siteSettings, sponsorData, exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `cinema-backup-${Date.now()}.json`;
+      a.click();
+    };
+
+    window.importBackupJSON = function(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.mediaItems)) {
+            const obj = {};
+            parsed.mediaItems.forEach(item => {
+              const key = item.id || ('item_' + Date.now() + Math.random().toString(36).slice(2, 6));
+              obj[key] = item;
+            });
+            await set(ref(db, 'cinema_media'), obj);
+          }
+          if (parsed.siteSettings) await set(ref(db, 'cinema_settings'), parsed.siteSettings);
+          if (parsed.sponsorData) await set(ref(db, 'cinema_sponsor'), parsed.sponsorData);
+          window.showToast('✅ داتا هاتنە ڤەگەڕاندن!');
+        } catch (err) {
+          window.showToast('❌ فایلا Backup خەلەتە.');
+        }
+      };
+      reader.readAsText(file);
+    };
+  </script>
+</body>
+</html>
